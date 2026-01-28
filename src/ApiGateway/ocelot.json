@@ -1,0 +1,97 @@
+{
+  "Routes": [
+    {
+      "DownstreamPathTemplate": "/api/empresa/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "apiempresa",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/empresa/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "AddHeadersToRequest": {
+        "X-Gateway-Request": "true"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/empresa",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "apiempresa",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/empresa",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "AddHeadersToRequest": {
+        "X-Gateway-Request": "true"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/cliente/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "apicliente",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/cliente/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "PUT", "DELETE" ],
+      "AddHeadersToRequest": {
+        "X-Gateway-Request": "true"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/cliente",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "apicliente",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/cliente",
+      "UpstreamHttpMethod": [ "GET", "POST" ],
+      "AddHeadersToRequest": {
+        "X-Gateway-Request": "true"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/discovery/{everything}",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "apidiscovery",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/discovery/{everything}",
+      "UpstreamHttpMethod": [ "GET", "POST", "DELETE" ],
+      "AddHeadersToRequest": {
+        "X-Gateway-Request": "true"
+      }
+    },
+    {
+      "DownstreamPathTemplate": "/api/discovery",
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "apidiscovery",
+          "Port": 8080
+        }
+      ],
+      "UpstreamPathTemplate": "/api/discovery",
+      "UpstreamHttpMethod": [ "GET" ],
+      "AddHeadersToRequest": {
+        "X-Gateway-Request": "true"
+      }
+    }
+  ],
+  "GlobalConfiguration": {
+    "BaseUrl": "http://localhost:5050"
+  }
+}
